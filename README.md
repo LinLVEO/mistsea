@@ -2,6 +2,8 @@
 
 **Mistsea — kill text rot.**
 
+**Runnable demo (Node.js, no dependencies):** `node demo/run.mjs`
+
 English | [中文](README.zh-CN.md)
 
 ![Mistsea — kill text rot](assets/01-kill-text-rot.png)
@@ -48,6 +50,26 @@ That is the whole kernel:
 The system neither knows nor describes what `buf_init` is supposed to do. The check is written by the agent; the system records where it is and whether it passes right now. That is the difference from a comment: a comment can go stale without anything noticing; the bit and its run cannot. Rename the function or change its behavior, and the check fails or the binding no longer resolves.
 
 Public [FLC repository](https://github.com/LinLVEO/FLINT_CHAN): [test/facts/f177_buf_le_writer.fl](https://github.com/LinLVEO/FLINT_CHAN/blob/main/test/facts/f177_buf_le_writer.fl) and [test/tower-verify.ps1](https://github.com/LinLVEO/FLINT_CHAN/blob/main/test/tower-verify.ps1). This cannot be explained clearly in two or three sentences; for the details, go directly to the [FLC repository](https://github.com/LinLVEO/FLINT_CHAN).
+
+## Try the demo
+
+Node.js only, no dependencies:
+
+```sh
+node demo/run.mjs
+```
+
+This is a small JavaScript replica of the kernel, not FLC itself. It copies a three-bit tower and its source file to a temporary directory, runs a healthy baseline, injects three failures, then restores the source. Actual output:
+
+| Case | Result |
+|---|---|
+| Healthy source | `MASK 7`, exit `42` |
+| One line changed in `appendByte` | `MASK 5`, exit `5` (bit 1 dark) |
+| `initBuffer` renamed | `BITFIELD-INVALID bit0 DEF-COUNT=0`, exit `255` |
+| Source file removed | three × `FILE-MISSING`, exit `255` |
+| Source restored | `MASK 7`, exit `42` |
+
+The tower is [demo/tower.mjs](demo/tower.mjs): it reads its own `// bitN file function` header, checks that each declared function exists exactly once, then sets one bit per passing snapshot check. All bits set exits `42`; otherwise the exit code is the mask itself. [demo/run.mjs](demo/run.mjs) expects exactly those results and prints `DEMO-PASS`.
 
 ## 3. Q: How was Mistsea born, and on what is it based?
 

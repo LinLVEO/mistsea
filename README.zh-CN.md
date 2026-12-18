@@ -2,6 +2,8 @@
 
 **迷雾海 Mistsea —— 杀死文字腐烂。**
 
+**可跑演示（只需 Node.js，无依赖）：** `node demo/run.mjs`
+
 [English](README.md) | 中文
 
 ![迷雾海 —— 杀死文字腐烂](assets/01-kill-text-rot.png)
@@ -48,6 +50,26 @@ Agent 把这个代价放大了，因为它会把任何看起来权威的文字�
 系统不知道、也不描述 `buf_init` 应该做什么。检查由 agent 写；系统只记录检查在哪里、现在通不通过。这就是它和注释的区别：注释可以在无人察觉时过时；位和它的运行不行。函数改名或行为改变，检查要么失败，要么绑定失效。
 
 公开 [FLC 仓库](https://github.com/LinLVEO/FLINT_CHAN) 里的真实文件：[test/facts/f177_buf_le_writer.fl](https://github.com/LinLVEO/FLINT_CHAN/blob/main/test/facts/f177_buf_le_writer.fl) 和 [test/tower-verify.ps1](https://github.com/LinLVEO/FLINT_CHAN/blob/main/test/tower-verify.ps1)。三两句话讲不清楚，细节可以直接去 [FLC 仓库](https://github.com/LinLVEO/FLINT_CHAN) 查看。
+
+## 试跑演示
+
+只需 Node.js，无依赖：
+
+```sh
+node demo/run.mjs
+```
+
+这是迷雾海内核的一个小型 JavaScript 复刻，不是 FLC 本身。它在临时目录里复制一座三位塔和它的源文件，先跑健康基线，再注入三种故障，最后恢复源文件。实际输出：
+
+| 场景 | 结果 |
+|---|---|
+| 源文件健康 | `MASK 7`，退出码 `42` |
+| 改掉 `appendByte` 里一行 | `MASK 5`，退出码 `5`（bit 1 熄灭） |
+| `initBuffer` 改名 | `BITFIELD-INVALID bit0 DEF-COUNT=0`，退出码 `255` |
+| 删掉源文件 | 三行 `FILE-MISSING`，退出码 `255` |
+| 恢复源文件 | `MASK 7`，退出码 `42` |
+
+塔在 [demo/tower.mjs](demo/tower.mjs)：它读自己的 `// bitN file function` 头，确认每个声明的函数恰好存在一次，再按快照检查是否通过给对应位上色。所有位都亮退出 `42`；否则退出码就是掩码本身。[demo/run.mjs](demo/run.mjs) 对照这些预期结果检查，最后打印 `DEMO-PASS`。
 
 ## 3. Q：迷雾海是怎么诞生的，依据是什么？
 
