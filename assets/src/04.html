@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="cards.css"></head>
+<body><div class="frame">
+  <div style="display:flex; align-items:baseline; gap:20px;">
+    <div class="label">03 / CAN IT FAIL?</div>
+    <div class="foot">falsifiability, checked</div>
+  </div>
+  <div style="font-size:56px; font-weight:750; letter-spacing:-.025em; margin-top:22px;">
+    A check is trusted only after <span class="red">it can go red</span>.
+  </div>
+  <div class="grow" style="display:flex; align-items:center; gap:26px;">
+    <div class="term" style="flex:1; padding:26px 28px;">
+      <div class="label" style="font-size:14px; color:#8aa5c5;">TEMPORARY COPY</div>
+      <div class="code" style="font-size:22px; margin-top:18px;">
+        <div><span class="c">src/codegen.c</span></div>
+        <div style="margin-top:10px;"><span class="red" style="text-decoration:line-through;">buf_init</span> <span class="c">→</span> <span class="gold">buf_init__mut</span></div>
+      </div>
+      <div class="foot" style="margin-top:18px;">The original source is untouched.</div>
+    </div>
+    <div class="foot" style="font-size:40px;">→</div>
+    <div class="term" style="flex:1; padding:26px 28px; text-align:center;">
+      <div class="label" style="font-size:14px; color:#8aa5c5;">TOWER RESULT</div>
+      <div class="red mono" style="font-size:46px; font-weight:700; margin-top:18px;">bit 0 ✕</div>
+      <div class="foot" style="margin-top:18px;">The affected bit must turn red.</div>
+    </div>
+    <div class="foot" style="font-size:40px;">→</div>
+    <div class="term" style="flex:.85; padding:26px 24px; text-align:center; border-color:rgba(83,230,160,.35);">
+      <div class="label" style="font-size:14px; color:#8aa5c5;">GATE</div>
+      <div class="green mono" style="font-size:46px; font-weight:700; margin-top:18px;">proven</div>
+      <div class="foot" style="margin-top:18px;">The alarm works.</div>
+    </div>
+  </div>
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <div class="foot">Before a check is trusted, breaking its target must make it fail.</div>
+    <div class="foot mono">schematic · gate audit</div>
+  </div>
+</div></body></html>

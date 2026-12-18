@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="cards.css"></head>
+<body><div class="frame">
+  <div style="display:flex; align-items:baseline; gap:20px;">
+    <div class="label">02 / IS IT HEALTHY?</div>
+    <div class="foot">a run result, not a promise</div>
+  </div>
+  <div style="font-size:56px; font-weight:750; letter-spacing:-.025em; margin-top:22px;">
+    All bits pass <span class="foot" style="font-size:40px; font-weight:400;">→</span> <span class="green mono">exit 42</span>.
+  </div>
+  <div class="grow" style="display:flex; align-items:center; gap:26px;">
+    <div style="display:flex; gap:14px;">
+      <div class="term" style="padding:24px 22px; text-align:center; min-width:94px;"><div class="foot mono">bit 0</div><div class="green mono" style="font-size:44px;">✓</div></div>
+      <div class="term" style="padding:24px 22px; text-align:center; min-width:94px;"><div class="foot mono">bit 1</div><div class="green mono" style="font-size:44px;">✓</div></div>
+      <div class="term" style="padding:24px 22px; text-align:center; min-width:94px;"><div class="foot mono">bit 2</div><div class="green mono" style="font-size:44px;">✓</div></div>
+      <div class="term" style="padding:24px 22px; text-align:center; min-width:94px;"><div class="foot mono">bit 3</div><div class="green mono" style="font-size:44px;">✓</div></div>
+      <div class="term" style="padding:24px 22px; text-align:center; min-width:94px;"><div class="foot mono">bit 4</div><div class="green mono" style="font-size:44px;">✓</div></div>
+      <div class="term" style="padding:24px 22px; text-align:center; min-width:94px;"><div class="foot mono">bit 5</div><div class="green mono" style="font-size:44px;">✓</div></div>
+    </div>
+    <div class="grow"></div>
+    <div class="term" style="padding:24px 32px; text-align:center;">
+      <div class="foot mono">mask</div>
+      <div class="cyan mono" style="font-size:64px; font-weight:700; letter-spacing:.02em;">63</div>
+    </div>
+    <div class="foot" style="font-size:40px;">→</div>
+    <div class="term" style="padding:24px 32px; text-align:center;">
+      <div class="foot mono">exit</div>
+      <div class="green mono" style="font-size:64px; font-weight:700;">42</div>
+    </div>
+  </div>
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <div class="foot">One failed function leaves its bit unset. The exit code is not 42. The check is red.</div>
+    <div class="foot mono">test/facts/f177_buf_le_writer.fl</div>
+  </div>
+</div></body></html>
