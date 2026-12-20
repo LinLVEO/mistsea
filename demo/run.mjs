@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const tmp = mkdtempSync(path.join(tmpdir(), 'mistsea-demo-'));
+const tmp = mkdtempSync(path.join(tmpdir(), 'tiow-demo-'));
 
 mkdirSync(path.join(tmp, 'demo'), { recursive: true });
 mkdirSync(path.join(tmp, 'source'), { recursive: true });

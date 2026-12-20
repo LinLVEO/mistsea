@@ -1,12 +1,12 @@
-# A New Information Layer That Replaces Documentation and Comments
+# Thinking Instead of Words (TIOW)
 
-**Mistsea — kill text rot.**
+**A new information layer that replaces documentation and comments — kill text rot.**
 
 **Runnable demo (Node.js, no dependencies):** `node demo/run.mjs`
 
 English | [中文](README.zh-CN.md)
 
-![Mistsea — kill text rot](assets/01-kill-text-rot.png)
+![TIOW — kill text rot](assets/01-kill-text-rot.png)
 
 ## 1. Q: Why replace documentation and comments?
 
@@ -18,11 +18,11 @@ Making text easier to store, format, or retrieve does not fix this. Docs-as-code
 
 Agents raise the cost because they act on whatever text looks authoritative. So the target is not prose in general; it is prose's authority over behavior. Remove the copy, and a stale claim can no longer hide as plausible text.
 
-## 2. Q: What does Mistsea propose to do?
+## 2. Q: What does TIOW propose to do?
 
 **A: Keep only the necessary operating rules; let the agent itself and executable assertions carry the rest.**
 
-**In FLC, Mistsea is an assertion system with an extremely simple kernel.**
+**In FLC, TIOW's tower implementation is an assertion system with an extremely simple kernel.**
 
 ![What is here — a behavior is bound to a function name](assets/02-what-is-here.png)
 
@@ -71,11 +71,11 @@ This is a small JavaScript replica of the kernel, not FLC itself. It copies a th
 
 The tower is [demo/tower.mjs](demo/tower.mjs): it reads its own `// bitN file function` header, checks that each declared function exists exactly once, then sets one bit per passing snapshot check. All bits set exits `42`; otherwise the exit code is the mask itself. [demo/run.mjs](demo/run.mjs) expects exactly those results and prints `DEMO-PASS`.
 
-## 3. Q: How was Mistsea born, and on what is it based?
+## 3. Q: How was TIOW born, and on what is it based?
 
 **A: It was born from being driven mad by text rot — and shaped by what agents actually do in AI coding.**
 
-Mistsea did not begin as a theory. It was hammered out while building [FLC](https://github.com/LinLVEO/FLINT_CHAN). The same scene repeated: code changed; comments and docs stayed behind; rewriting them was laborious; even when rewritten, they were incomplete; and the stale sentences were still read as true. Text rot was not an occasional annoyance; it became the dominant maintenance cost. The design response came out of that exhaustion: remove behavior descriptions from prose so they can no longer rot there.
+TIOW did not begin as a theory. It was hammered out while building [FLC](https://github.com/LinLVEO/FLINT_CHAN). The same scene repeated: code changed; comments and docs stayed behind; rewriting them was laborious; even when rewritten, they were incomplete; and the stale sentences were still read as true. Text rot was not an occasional annoyance; it became the dominant maintenance cost. The design response came out of that exhaustion: remove behavior descriptions from prose so they can no longer rot there.
 
 The basis is behavioral, not speculative. In AI coding:
 
@@ -84,7 +84,7 @@ The basis is behavioral, not speculative. In AI coding:
 - when told to update them, agents do so incompletely;
 - agents trust the text they read, so a stale sentence becomes a working premise.
 
-These facts make prose a cache of behavior with no invalidation. Mistsea does not ask agents to maintain that cache. It replaces the cache with executable assertions bound to symbols: truth is recomputed by running them, not remembered.
+These facts make prose a cache of behavior with no invalidation. TIOW does not ask agents to maintain that cache. It replaces the cache with executable assertions bound to symbols: truth is recomputed by running them, not remembered.
 
 That changes where the agent's knowledge comes from. It reads the source and the tower samples: the source is the implementation, and the sample shows how the behavior is exercised and checked. There is no trusted description in between. Its picture of the project is therefore drawn directly from the code — 100% correct unless the code itself is wrong. This is what makes the context high-quality, and high-quality context is what allows reasoning and design work to be strong.
 
